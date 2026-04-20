@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>🍕 等值分数 | 比较器 + 评估 🐢🐬</title>
+    <title>🍕 等值分数 | 比较器 + 评估 + 生活应用 🐢🐬</title>
     <style>
         * {
             margin: 0;
@@ -37,12 +37,13 @@
             justify-content: center;
             gap: 20px;
             margin-bottom: 25px;
+            flex-wrap: wrap;
         }
         .tab-btn {
             font-family: inherit;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: bold;
-            padding: 12px 32px;
+            padding: 10px 24px;
             border: none;
             border-radius: 60px;
             cursor: pointer;
@@ -67,6 +68,7 @@
             from { opacity: 0; transform: translateY(10px);}
             to { opacity: 1; transform: translateY(0);}
         }
+        /* 比较器样式 */
         .comparator-card {
             background: #fffef7;
             border-radius: 64px;
@@ -167,6 +169,7 @@
             font-size: 1.3rem;
             font-weight: bold;
         }
+        /* 评估页样式 */
         .assessment-card {
             background: #fffef7;
             border-radius: 64px;
@@ -368,9 +371,104 @@
             border-bottom: 2px solid #333;
             outline: none;
         }
+        /* 生活应用页样式 */
+        .life-card {
+            background: #fffef7;
+            border-radius: 64px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            padding: 25px;
+        }
+        .scene-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        .scene-card {
+            flex: 1;
+            min-width: 220px;
+            background: #fff8ed;
+            border-radius: 48px;
+            padding: 18px;
+            text-align: center;
+            border: 2px solid #ffe0b5;
+        }
+        .scene-icon {
+            font-size: 2.8rem;
+        }
+        .scene-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e67e22;
+            margin: 8px 0;
+        }
+        .example-box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            background: #fff3e0;
+            border-radius: 56px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .food-item {
+            text-align: center;
+            background: white;
+            border-radius: 40px;
+            padding: 15px;
+            width: 180px;
+        }
+        .equal-sign {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e67e22;
+            background: #ffefb5;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            text-align: center;
+        }
+        .juice-bar {
+            background: #e1f5fe;
+            border-radius: 48px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 15px;
+        }
+        .liquid-container {
+            background: #fff0cf;
+            border-radius: 30px;
+            padding: 8px;
+            margin-top: 8px;
+        }
+        .liquid-bar {
+            background: #ffb74d;
+            height: 24px;
+            border-radius: 30px;
+            width: 50%;
+        }
+        .summary {
+            background: #ffefc0;
+            border-radius: 48px;
+            padding: 20px;
+            margin: 25px 0 15px;
+            text-align: center;
+            border-left: 10px solid #f39c12;
+        }
         @media (max-width: 800px) {
             .compare-row { flex-direction: column; }
             .mode-btn { font-size: 1rem; padding: 6px 18px; }
+            .example-box { flex-direction: column; }
+            .equal-sign { margin: 5px 0; }
         }
     </style>
 </head>
@@ -378,19 +476,21 @@
 <div class="app-container">
     <div class="header">
         <div class="bear-icon">🐻 🍕 🐻</div>
-        <h1>🍕 等值分数 · 比较器 + 评估 🍕</h1>
+        <h1>🍕 等值分数 · 比较器 + 评估 + 生活应用 🍕</h1>
     </div>
     <div class="page-tabs">
         <button class="tab-btn active" data-page="comparator">⚖️ 分数比较器</button>
         <button class="tab-btn" data-page="assessment">📝 个人评估</button>
+        <button class="tab-btn" data-page="life">🏠 生活中的等值分数</button>
     </div>
-    <!-- 比较器 -->
+    
+    <!-- 页面1：分数比较器 -->
     <div id="comparatorPage" class="page active-page">
         <div class="comparator-card">
             <div class="compare-row">
                 <div class="fraction-box">
                     <h3>🐻 左边分数</h3>
-                    <canvas id="leftPizza" width="150" height="150" style="width:150px;height:150px;"></canvas>
+                    <canvas id="leftPizza" width="150" height="150"></canvas>
                     <div class="big-fraction"><span class="numerator" id="leftNum">1</span><span class="denominator" id="leftDen">2</span></div>
                     <div class="slider-group"><label>分子</label><input type="range" id="leftNumSlider" min="1" max="10" value="1"><span id="leftNumVal" class="value-badge">1</span></div>
                     <div class="slider-group"><label>分母</label><input type="range" id="leftDenSlider" min="2" max="10" value="2"><span id="leftDenVal" class="value-badge">2</span></div>
@@ -398,17 +498,18 @@
                 <div class="compare-symbol-box"><div class="compare-symbol" id="compareSymbol">=</div></div>
                 <div class="fraction-box">
                     <h3>🐻 右边分数</h3>
-                    <canvas id="rightPizza" width="150" height="150" style="width:150px;height:150px;"></canvas>
+                    <canvas id="rightPizza" width="150" height="150"></canvas>
                     <div class="big-fraction"><span class="numerator" id="rightNum">1</span><span class="denominator" id="rightDen">4</span></div>
                     <div class="slider-group"><label>分子</label><input type="range" id="rightNumSlider" min="1" max="10" value="1"><span id="rightNumVal" class="value-badge">1</span></div>
                     <div class="slider-group"><label>分母</label><input type="range" id="rightDenSlider" min="2" max="10" value="4"><span id="rightDenVal" class="value-badge">4</span></div>
                 </div>
             </div>
             <div class="result-area"><div class="result-text" id="compareResult">🍕 拖动滑块比较分数！</div></div>
-            <div class="help-tip">🎯 分子分母同乘或同除相同的数，分数大小不变！<br>例如：<span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span> = <span class="fraction"><span class="numerator">2</span><span class="denominator">4</span></span></div>
+            <div class="help-tip">🎯 分子分母同乘或同除相同的数，分数大小不变！</div>
         </div>
     </div>
-    <!-- 评估 -->
+    
+    <!-- 页面2：个人评估 -->
     <div id="assessmentPage" class="page">
         <div class="assessment-card">
             <div class="mode-selector">
@@ -420,8 +521,41 @@
             <div class="help-tip">💡 不确定？去【分数比较器】验证！</div>
         </div>
     </div>
+    
+    <!-- 页面3：生活中的等值分数 -->
+    <div id="lifePage" class="page">
+        <div class="life-card">
+            <div style="text-align:center; margin-bottom:15px;"><span style="font-size:2.5rem;">🍽️ 生活中的等值分数 🍽️</span></div>
+            <div class="scene-grid">
+                <div class="scene-card"><div class="scene-icon">🍕👭</div><div class="scene-title">分享披萨</div><div class="scene-desc"><span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span> = <span class="fraction"><span class="numerator">2</span><span class="denominator">4</span></span> = <span class="fraction"><span class="numerator">4</span><span class="denominator">8</span></span></div></div>
+                <div class="scene-card"><div class="scene-icon">🍰🎂</div><div class="scene-title">切蛋糕</div><div class="scene-desc"><span class="fraction"><span class="numerator">1</span><span class="denominator">3</span></span> = <span class="fraction"><span class="numerator">2</span><span class="denominator">6</span></span> = <span class="fraction"><span class="numerator">3</span><span class="denominator">9</span></span></div></div>
+                <div class="scene-card"><div class="scene-icon">🥤🧃</div><div class="scene-title">倒果汁</div><div class="scene-desc"><span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span>杯 = <span class="fraction"><span class="numerator">5</span><span class="denominator">10</span></span>杯</div></div>
+            </div>
+            <div class="example-box">
+                <div class="food-item"><canvas id="lifePizza1" width="120" height="120"></canvas><div class="big-fraction" style="font-size:1.5rem;"><span class="num">1</span><span class="den">2</span></div></div>
+                <div class="equal-sign">=</div>
+                <div class="food-item"><canvas id="lifePizza2" width="120" height="120"></canvas><div class="big-fraction" style="font-size:1.5rem;"><span class="num">2</span><span class="den">4</span></div></div>
+                <div class="equal-sign">=</div>
+                <div class="food-item"><canvas id="lifePizza3" width="120" height="120"></canvas><div class="big-fraction" style="font-size:1.5rem;"><span class="num">4</span><span class="den">8</span></div></div>
+            </div>
+            <div class="juice-bar">
+                <div><span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span> 杯<div class="liquid-container"><div class="liquid-bar" style="width:50%"></div></div></div>
+                <div class="equal-sign" style="width:40px;height:40px;line-height:40px;">=</div>
+                <div><span class="fraction"><span class="numerator">2</span><span class="denominator">4</span></span> 杯<div class="liquid-container"><div class="liquid-bar" style="width:50%"></div></div></div>
+                <div class="equal-sign" style="width:40px;height:40px;line-height:40px;">=</div>
+                <div><span class="fraction"><span class="numerator">5</span><span class="denominator">10</span></span> 杯<div class="liquid-container"><div class="liquid-bar" style="width:50%"></div></div></div>
+            </div>
+            <div class="summary">
+                <p>🌟 <strong>为什么需要等值分数？</strong> 🌟</p>
+                <p>✔️ 分披萨时公平分配 ✔️ 不同量杯测量 ✔️ 食谱换算</p>
+                <div class="rule" style="background:#ffd966; display:inline-block; padding:5px 20px; border-radius:40px; margin-top:10px;">🎯 分子分母同乘或同除，分数大小不变！</div>
+            </div>
+        </div>
+    </div>
 </div>
+
 <script>
+    // 音效
     function playSound(type) {
         try {
             const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -440,11 +574,13 @@
         } catch(e) {}
     }
 
-    function drawPizzaWithDashedLines(canvas, num, den) {
+    // 绘制披萨（虚线全图）
+    function drawPizza(canvas, num, den) {
         if (!canvas) return;
         if (num > den) num = den;
         const ctx = canvas.getContext('2d');
-        const size = canvas.width, center = size/2, radius = size/2 - 5;
+        const size = canvas.width;
+        const center = size/2, radius = size/2 - 5;
         ctx.clearRect(0, 0, size, size);
         ctx.beginPath();
         ctx.arc(center, center, radius, 0, Math.PI*2);
@@ -497,13 +633,13 @@
         ctx.stroke();
         ctx.restore();
         ctx.fillStyle = "#ba2c1d";
-        for(let i=0;i<12;i++){
+        for(let i=0;i<10;i++){
             let ang = Math.random()*Math.PI*2;
             let r = radius*0.65;
             let x = center+Math.cos(ang)*r;
             let y = center+Math.sin(ang)*r;
             ctx.beginPath();
-            ctx.arc(x,y,2.5,0,Math.PI*2);
+            ctx.arc(x,y,2,0,Math.PI*2);
             ctx.fill();
         }
     }
@@ -512,7 +648,7 @@
         return `<span class="fraction"><span class="numerator">${num}</span><span class="denominator">${den}</span></span>`;
     }
 
-    // 比较器
+    // 比较器逻辑
     let leftNum=1, leftDen=2, rightNum=1, rightDen=4;
     function updateComparator() {
         document.getElementById("leftNum").innerText = leftNum;
@@ -527,8 +663,8 @@
         let symbol = leftVal>rightVal ? ">" : (leftVal<rightVal ? "<" : "=");
         document.getElementById("compareSymbol").innerText = symbol;
         document.getElementById("compareResult").innerHTML = `🍕 ${formatFraction(leftNum,leftDen)} ${symbol} ${formatFraction(rightNum,rightDen)}`;
-        drawPizzaWithDashedLines(document.getElementById("leftPizza"), leftNum, leftDen);
-        drawPizzaWithDashedLines(document.getElementById("rightPizza"), rightNum, rightDen);
+        drawPizza(document.getElementById("leftPizza"), leftNum, leftDen);
+        drawPizza(document.getElementById("rightPizza"), rightNum, rightDen);
     }
     document.getElementById("leftNumSlider").oninput = (e)=>{ leftNum=parseInt(e.target.value); if(leftNum>leftDen) leftNum=leftDen; updateComparator(); };
     document.getElementById("leftDenSlider").oninput = (e)=>{ leftDen=parseInt(e.target.value); if(leftNum>leftDen) leftNum=leftDen; updateComparator(); };
@@ -602,7 +738,7 @@
         else html += q.text;
         html += `</div><div class="options"><button class="option-btn" id="checkBtn" style="background:#3498db;color:white;">检查答案 ✅</button></div><div id="assessFeedback" class="feedback"></div><button class="next-btn" id="nextBtn" disabled>下一题 ➡️</button></div>`;
         container.innerHTML = html;
-        if(q.showNum) drawPizzaWithDashedLines(document.getElementById("assessPizza"), q.showNum, q.showDen);
+        if(q.showNum) drawPizza(document.getElementById("assessPizza"), q.showNum, q.showDen);
         
         const checkBtn = document.getElementById("checkBtn");
         const nextBtn = document.getElementById("nextBtn");
@@ -611,18 +747,15 @@
         const evaluate = () => {
             if(answered) return;
             let isCorrect = false;
-            if(q.type==="choice"){
-                // choice handled separately
-            } else if(q.type==="fill"){
+            if(q.type==="choice"){} 
+            else if(q.type==="fill"){
                 let userNum = parseInt(document.getElementById("fillAnswer")?.value);
                 if(!isNaN(userNum) && userNum === q.correct) isCorrect = true;
             } else if(q.type==="find"){
                 let num = parseInt(document.getElementById("findNum")?.value);
                 let den = parseInt(document.getElementById("findDen")?.value);
                 if(!isNaN(num) && !isNaN(den) && den!==0){
-                    let userVal = num/den;
-                    let targetVal = q.targetNum/q.targetDen;
-                    if(Math.abs(userVal-targetVal)<0.0001) isCorrect = true;
+                    if(Math.abs(num/den - q.targetNum/q.targetDen)<0.0001) isCorrect = true;
                 }
             }
             if(isCorrect){
@@ -700,7 +833,7 @@
                 optsDiv.appendChild(btn);
             });
             const oldOpts = document.querySelector("#assessmentQuestionArea .options");
-            if(oldOpts) oldOpts.replaceWith(optsDiv);
+            if(oldOpts && oldOpts !== checkBtn?.parentElement) oldOpts.replaceWith(optsDiv);
             else document.querySelector(".question-card .options")?.replaceWith(optsDiv);
             if(checkBtn) checkBtn.remove();
         } else {
@@ -745,21 +878,32 @@
     }
     document.getElementById("turtleModeBtn").onclick = ()=>switchMode("turtle");
     document.getElementById("dolphinModeBtn").onclick = ()=>switchMode("dolphin");
+    
     function initTabs(){
         document.querySelectorAll(".tab-btn").forEach(btn=>{
             btn.addEventListener("click",()=>{
                 let id = btn.getAttribute("data-page");
                 document.getElementById("comparatorPage").classList.toggle("active-page", id==="comparator");
                 document.getElementById("assessmentPage").classList.toggle("active-page", id==="assessment");
+                document.getElementById("lifePage").classList.toggle("active-page", id==="life");
                 document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
                 btn.classList.add("active");
                 if(id==="assessment") renderCurrentQuestion();
+                if(id==="life"){
+                    drawPizza(document.getElementById("lifePizza1"),1,2);
+                    drawPizza(document.getElementById("lifePizza2"),2,4);
+                    drawPizza(document.getElementById("lifePizza3"),4,8);
+                }
             });
         });
     }
+    
     updateComparator();
     loadProgress();
     initTabs();
+    drawPizza(document.getElementById("lifePizza1"),1,2);
+    drawPizza(document.getElementById("lifePizza2"),2,4);
+    drawPizza(document.getElementById("lifePizza3"),4,8);
 </script>
 </body>
 </html>
